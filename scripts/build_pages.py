@@ -13,6 +13,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://jarvis219.github.io/go-mo-tich-duc-site/"
 EMAIL = "jarvis.219.studio@gmail.com"
+APP_STORE = "https://apps.apple.com/us/app/merit-tap-wooden-fish/id6825687058"
 EFFECTIVE_VI = "21/10/2026"
 EFFECTIVE_EN = "October 21, 2026"
 CSS_VERSION = hashlib.sha1((ROOT / "assets/style.css").read_bytes()).hexdigest()[:8]
@@ -28,7 +29,7 @@ COPY = {
         "description": "App gõ mõ vô tri cho dân văn phòng: mỗi cú cốc +1 công đức, lắc máy là mang nghiệp, tiêu công đức ở Chùa Shop. Miễn phí, offline, không quảng cáo.",
         "eyebrow": "App iOS · miễn phí",
         "tagline": "Nút xả stress 5 giây giữa hai cuộc họp. Gõ một cái, +1 công đức. Có sổ sách đàng hoàng.",
-        "store": "Sắp có trên App Store", "store_small": "iPhone & iPad · iOS 17+",
+        "store": "Tải trên App Store", "store_small": "iPhone & iPad · iOS 17+",
         "support": "Hỗ trợ",
         "pills": ["Không quảng cáo", "Không tài khoản", "Offline 100%", "Tiếng Việt · English"],
         "tap_hint": "Gõ thử đi", "tap_count": "công đức (gõ thử)", "float": "+1 công đức", "float_lucky": "+100 Phật thấy rồi",
@@ -75,7 +76,7 @@ COPY = {
         "description": "A deadpan wooden-fish app for office survivors: every knock is +1 merit, shaking the phone adds karma, and the shop only takes merit. Free, offline, no ads.",
         "eyebrow": "iOS app · free",
         "tagline": "A five-second stress button between two meetings. Tap once, +1 merit. With proper bookkeeping.",
-        "store": "Coming to the App Store", "store_small": "iPhone & iPad · iOS 17+",
+        "store": "Download on the App Store", "store_small": "iPhone & iPad · iOS 17+",
         "support": "Support",
         "pills": ["No ads", "No account", "100% offline", "English · Tiếng Việt"],
         "tap_hint": "Try it", "tap_count": "merit (practice)", "float": "+1 merit", "float_lucky": "+100 The Buddha saw that",
@@ -204,7 +205,7 @@ def landing(c):
       <h1>{e(c['name'])}</h1>
       <p class="tagline">{e(c['tagline'])}</p>
       <div class="cta">
-        <span class="btn primary" aria-disabled="true"><span>{e(c['store'])}<small>{e(c['store_small'])}</small></span></span>
+        <a class="btn primary" href="{APP_STORE}" target="_blank" rel="noopener"><span>{e(c['store'])}<small>{e(c['store_small'])}</small></span></a>
         <a class="btn ghost" href="{prefix}support/#{c['lang']}">{e(c['support'])}</a>
       </div>
       <div class="pills">{pills}</div>
