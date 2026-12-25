@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds every image the site uses into assets/.
+"""Builds every image the site uses into public/assets/.
 
 Inputs (override with env vars): APP_DIR = the app repo (asset catalog + fonts),
 ART_DIR = the 1254 px generated originals, SHOTS_DIR = simulator screenshots
@@ -15,7 +15,7 @@ ART = pathlib.Path(os.environ.get("ART_DIR", pathlib.Path.home() / "Downloads/go
 SHOTS = pathlib.Path(os.environ.get("SHOTS_DIR", ROOT / "raw-shots"))   # the StoreScreenshotTests output dir
 # Share cards rendered by the app's ShareCardRenderTests (TEST_RUNNER_SHARE_DIR).
 CARDS = pathlib.Path(os.environ.get("CARDS_DIR", ROOT / "raw-cards"))
-OUT = ROOT / "assets"
+OUT = ROOT / "public/assets"
 CAT = APP / "GoMo/Resources/Assets.xcassets"
 PAPER = (244, 238, 227)
 INK = (43, 36, 32)
@@ -42,26 +42,6 @@ def webp(image, path, longest, quality=86):
 def font(name, size):
     return ImageFont.truetype(str(APP / "GoMo/Resources/Fonts" / name), size)
 
-def og(lang):
-    W, H = 1200, 630
-    canvas = Image.new("RGB", (W, H), PAPER)
-    bg = art("bg_paper").convert("RGB").resize((W, int(W * 1672 / 941)))
-    canvas.paste(bg.crop((0, 300, W, 300 + H)), (0, 0))
-    mo = trim(art("mo_wood"))
-    mo.thumbnail((430, 430))
-    canvas.paste(mo, (700, 150), mo)
-    tinh = trim(art("mascot_happy"))
-    tinh.thumbnail((210, 210))
-    canvas.paste(tinh, (600, 390), tinh)
-    d = ImageDraw.Draw(canvas)
-    title = "Gõ Mõ Tích Đức" if lang == "vi" else "Merit Tap"
-    sub = ("Gõ một cái, +1 công đức.\nSổ nghiệp, shop công đức, lịch âm.\nMiễn phí · offline · không quảng cáo."
-           if lang == "vi" else "Tap once, +1 merit.\nA karma ledger, a merit-only shop, lunar days.\nFree · offline · no ads.")
-    d.text((80, 150), title, font=font("Lora-Medium.ttf", 76), fill=INK)
-    d.multiline_text((84, 270), sub, font=font("BeVietnamPro-Regular.ttf", 32), fill=MUTED, spacing=14)
-    d.rounded_rectangle([84, 470, 330, 524], radius=27, fill=(107, 68, 38))
-    d.text((112, 480), "App Store · iOS", font=font("BeVietnamPro-Medium.ttf", 26), fill=PAPER)
-    canvas.save(OUT / f"og-{lang}.png", optimize=True)
 
 def main():
     icon = Image.open(ART / "icon.png" if (ART / "icon.png").exists() else CAT / "AppIcon.appiconset/AppIcon.png").convert("RGB")
@@ -89,8 +69,6 @@ def main():
     for path in sorted(CARDS.glob("*_story_*.png")):
         kind, lang = path.stem.split(".")[0], path.stem.rsplit("_", 1)[1]
         webp(Image.open(path).convert("RGB"), OUT / f"cards/{kind}_{lang}.webp", 720, quality=84)
-    og("vi")
-    og("en")
     total = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
     print(f"assets: {total / 1_000_000:.1f} MB")
 

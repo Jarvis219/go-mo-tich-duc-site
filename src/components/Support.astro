@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Stamp from './Stamp.astro';
+import CopyEmail from './CopyEmail.astro';
+import HashLang from './HashLang.astro';
+import { EMAIL, UI, img, type Lang } from '../data/site';
+import { SUPPORT } from '../data/support';
+interface Props { lang: Lang }
+const { lang } = Astro.props, c = SUPPORT[lang], items = c.groups.flatMap((g) => g.items);
+const schema = [{ '@type': 'FAQPage', mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }];
+---
+<Base lang={lang} page="support" title={c.title} description={c.description} schema={schema}>
+{lang === 'vi' && <HashLang slot="head" page="support" />}
+<section class="paper side"><div class="wrap top2">
+  <div class="stack lead">
+    <h1 class="co">{c.h1}</h1>
+    <p class="lead1" style="max-width:40ch">{c.lead}</p>
+    <div class="finder" data-finder data-count={c.count} data-found={c.found} data-one={c.foundOne} data-none={c.none}>
+      <label for="q" class="b">{c.label}</label>
+      <div class="find"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#6B4426" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><input id="q" type="text" placeholder={c.placeholder} autocomplete="off"><button type="button" class="btn pill chip" data-clear hidden>{c.clear}</button></div>
+      <div class="chips">{c.chips.map((w) => <button type="button" class="btn pill chip" data-chip>{w}</button>)}</div>
+      <p class="b" aria-live="polite" data-result style="min-height:28px">{c.count.replace('{n}', String(items.length))}</p>
+    </div>
+  </div>
+  <img src={img('mascot_wave')} alt={c.art} class="hero-img" width="399" height="520">
+</div></section>
+<section style="background:var(--cream)"><div class="wrap" style="padding-block:64px 88px">
+  <div class="cols">{c.groups.map((g) => <div class="grp" data-group>
+    <div class="gh"><img src={img(g.icon)} alt="" width="92" height="92"><h2 class="co">{g.title}</h2></div>
+    {g.items.map((i) => <div class="slip qa" data-qa><div class="q"><h3 class="d">{i.q}</h3><Stamp text={i.stamp} tilt={i.tilt} /></div><p>{i.a}</p></div>)}
+  </div>)}</div>
+  <div class="slip more"><div><h3 class="d">{c.more.title}</h3><p>{c.more.text}</p></div>
+    <div class="acts"><a class="btn pill white" style="min-height:50px;font-size:17px" href={`mailto:${EMAIL}?subject=${encodeURIComponent(UI[lang].name)}`}>{c.more.button}</a><span class="mail">{EMAIL}</span><CopyEmail lang={lang} /></div></div>
+</div></section>
+</Base>
+<script>
+  // Accent-insensitive filter: every typed word must appear in the question or its answer.
+  const plain = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
+  const box = document.querySelector<HTMLElement>('[data-finder]')!, input = box.querySelector('input')!, clear = box.querySelector<HTMLElement>('[data-clear]')!, result = box.querySelector('[data-result]')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-qa]')].map((el) => ({ el, text: plain(el.textContent!) }));
+  function filter() {
+    const q = input.value.trim(), words = plain(q).split(/\s+/).filter(Boolean);
+    let n = 0;
+    cards.forEach((c) => { const hit = words.every((w) => c.text.includes(w)); c.el.hidden = !hit; if (hit) n++; });
+    document.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => (g.hidden = !g.querySelector('[data-qa]:not([hidden])')));
+    clear.hidden = !input.value;
+    const text = !q ? box.dataset.count! : n === 0 ? box.dataset.none! : n === 1 ? box.dataset.one! : box.dataset.found!;
+    result.textContent = text.replace('{n}', String(n)).replace('{q}', () => q);
+  }
+  input.addEventListener('input', filter);
+  clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
+  box.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => { input.value = b.textContent!; filter(); }));
+</script>

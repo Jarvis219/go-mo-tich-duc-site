@@ -1,0 +1,7 @@
+---
+// The app (and older links) open /support/#en and /privacy/#en; send those to the English page.
+import { pagePath, url } from '../data/site';
+interface Props { page: 'support' | 'privacy' }
+const to = url(pagePath('en', Astro.props.page));
+---
+<script is:inline define:vars={{ to }}>if (location.hash === '#en') location.replace(to);</script>

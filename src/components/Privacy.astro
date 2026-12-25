@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Stamp from './Stamp.astro';
+import CopyEmail from './CopyEmail.astro';
+import HashLang from './HashLang.astro';
+import { EFFECTIVE, img, type Lang } from '../data/site';
+import { PRIVACY } from '../data/privacy';
+interface Props { lang: Lang }
+const { lang } = Astro.props, c = PRIVACY[lang];
+---
+<Base lang={lang} page="privacy" title={c.title} description={c.description}>
+{lang === 'vi' && <HashLang slot="head" page="privacy" />}
+<section class="mist" style="overflow:hidden;background-position:50% 85%"><div class="wrap top2">
+  <div class="lead" style="padding-bottom:150px"><h1 class="co long" set:html={c.h1.replace('|', '<br>')} /></div>
+  <img src={img('mascot_sleep')} alt={c.art} class="hero-img" width="520" height="388" style="width:440px;max-width:78%;margin-bottom:118px">
+</div></section>
+<section style="background:var(--mist);padding-bottom:96px"><div class="scroll">
+  <div class="rod" aria-hidden="true"></div>
+  <div class="sheet">
+    <div class="sum"><div><h2 class="co">{c.sumTitle}</h2><p style="font-size:15px;margin-top:2px">{c.effective} {EFFECTIVE[lang]}</p><p style="font-size:20px;margin-top:14px">{c.summary}</p></div><Stamp text={c.stamp} tilt={-9} /></div>
+    {c.rows.map(([h, body], i) => <div class="row"><h2 class="d">{h}</h2><div><Fragment set:html={body} />{i === c.rows.length - 1 && <div style="margin-top:12px"><CopyEmail lang={lang} /></div>}</div></div>)}
+  </div>
+  <div class="rod" aria-hidden="true"></div>
+</div></section>
+</Base>

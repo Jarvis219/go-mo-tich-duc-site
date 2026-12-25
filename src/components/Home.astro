@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Stamp from './Stamp.astro';
+import { APP_STORE, UI, img, url, type Lang } from '../data/site';
+import { CARD_KEYS, HOME, LIVE, SKINS } from '../data/home';
+import { dayInfo } from '../scripts/lunar';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = HOME[lang], live = LIVE[lang], t = UI[lang], day = dayInfo(0, lang);
+const asset = (p: string) => url(`assets/${p}`), abs = (p: string) => new URL(asset(p), Astro.site).href;
+const slipTaps = c.slip.taps.split('{n}');
+const schema = [
+  { '@type': 'MobileApplication', name: t.name, alternateName: lang === 'vi' ? 'Merit Tap' : 'Gõ Mõ Tích Đức', description: c.description, operatingSystem: 'iOS 17.0 or later, iPadOS 17.0 or later, watchOS 10.0 or later',
+    applicationCategory: 'EntertainmentApplication', url: new URL(url(lang === 'en' ? 'en/' : ''), Astro.site).href, installUrl: APP_STORE[lang], downloadUrl: APP_STORE[lang], image: abs('img/icon.webp'),
+    screenshot: ['home', 'shop', 'ledger', 'stats'].map((k) => abs(`shots/${lang}-${k}.webp`)), inLanguage: ['vi', 'en'], isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Organization', name: 'Jarvis 219 Studio' } },
+  { '@type': 'FAQPage', mainEntity: c.faq.items.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} page="home" title={c.title} description={c.description} schema={schema}>
+<div data-home data-img={img('*')} data-sound={asset('audio/mo.m4a')}>
+<section class="paper"><div class="wrap hero-wrap">
+  <h1 class="d h1"><span>{c.h1[0]}</span> <span><span class="sign">+</span>{c.h1[1]}</span></h1>
+  <div class="hero">
+    <div class="copy">
+      <p class="lead1">{c.lead}</p>
+      <a href={APP_STORE[lang]} target="_blank" rel="noopener" class="btn red"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>{t.store}</span></a>
+      <p class="fine">{c.fine}</p>
+    </div>
+    <div class="stagebox">
+      <div class="stage hero-stage">
+        <svg viewBox="0 0 480 480" aria-hidden="true">
+          <defs><mask id="beadmask"><circle data-beads cx="240" cy="240" r="226" fill="none" stroke="#fff" stroke-width="20" pathLength="108" stroke-dasharray="0 200" transform="rotate(-91.6 240 240)"/></mask></defs>
+          <circle cx="240" cy="240" r="226" fill="none" stroke="#D8C09A" stroke-width="9" stroke-linecap="round" pathLength="108" stroke-dasharray="0 1" transform="rotate(-90 240 240)"/>
+          <circle cx="240" cy="240" r="226" fill="none" stroke="#A0673A" stroke-width="10.5" stroke-linecap="round" pathLength="108" stroke-dasharray="0 1" transform="rotate(-90 240 240)" mask="url(#beadmask)"/>
+        </svg>
+        <button type="button" class="fish" data-tap="hero" aria-label={c.tap}><img class="mo" src={img('mo_wood')} alt="" width="560" height="493" draggable="false" fetchpriority="high"></button>
+        <img class="mal" src={img('mallet_left')} alt="" width="420" height="409" draggable="false">
+      </div>
+      <p class="ctl"><span><strong class="b" data-b="beads">0/108</strong> {c.beads}</span></p>
+      <div class="ctl">
+        <button type="button" class="btn pill line" data-mute aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path data-wave d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span data-b="mute">{live.soundOn}</span></button>
+        <button type="button" class="btn pill line r" data-vent>{c.vent}</button>
+      </div>
+    </div>
+    <div class="phieu">
+      <div class="slip"><div class="frame">
+        <div class="top"></div>
+        <div class="mid">
+          <p class="d ttl">{c.slip.title}</p>
+          <p class="to">{c.slip.to} <strong class="b">{c.slip.who}</strong>, {slipTaps[0]}<span data-b="taps">0</span>{slipTaps[1]}</p>
+          <p class="d bal" data-b="balance">0</p>
+          <p class="b">{c.slip.balance}</p>
+          <div class="seal"><div class="d"><span data-b="seal1">{live.seals[0][0]}</span><span data-b="seal2">{live.seals[0][1]}</span></div></div>
+        </div>
+        <div class="sums">
+          <div><div class="d" style="color:var(--jade)" data-b="earned">0</div>{c.slip.earned}</div>
+          <div><div class="d" style="color:var(--red)" data-b="karma">0</div>{c.slip.karma}</div>
+          <div><div class="d w" data-b="spent">0</div>{c.slip.spent}</div>
+        </div>
+      </div>
+      <p class="note" aria-live="polite" data-b="note">{live.start}</p>
+      <button type="button" class="btn textbtn" data-reset style="visibility:hidden">{c.slip.reset}</button></div>
+      <div class="clerk"><img class="halo" src={img('fx_halo')} alt="" width="417" height="420"><img class="face" src={img('mascot_idle')} alt={c.slip.clerk} width="390" height="520"><img class="lo" src={img('fx_lotus')} alt="" width="420" height="297"><img class="lo" src={img('fx_lotus')} alt="" width="420" height="297"></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:var(--card)"><div class="wrap section two">
+  <div class="stack">
+    <h2 class="d h2 w">{c.how.title}</h2>
+    <p style="max-width:36ch">{c.how.sub}</p>
+    <img src={img('mascot_happy')} alt={c.how.art} class="art" width="458" height="520" loading="lazy" style="width:300px;max-width:80%;margin-top:12px">
+  </div>
+  <div class="slip rates-box"><table class="rates">
+    <thead><tr><th scope="col">{c.how.head[0]}</th><th scope="col">{c.how.head[1]}</th></tr></thead>
+    <tbody>{c.how.rows.map(([pic, name, text, value]: string[], i: number) => <tr><th scope="row"><div class="deed"><img src={img(pic)} alt="" width="76" height="76" loading="lazy"><div><div class="d">{name}</div><div>{text}</div></div></div></th><td><span class={`d bead b${i}`}>{/^[+−]/.test(value) ? <Fragment><span class="sign">{value[0]}</span>{value.slice(1)}</Fragment> : value}</span></td></tr>)}</tbody>
+  </table></div>
+</div></section>
+
+<section class="shop"><div class="awning" aria-hidden="true"></div><div class="wrap section two shoprow">
+  <div class="shopleft">
+    <h2 class="d h2">{c.shop.title}</h2>
+    <p class="lg">{c.shop.sub}</p>
+    <div class="stage shop-stage">
+      <button type="button" class="fish" data-tap="shop" aria-label={c.shop.try}><img class="mo" src={img('mo_wood')} alt="" width="560" height="493" draggable="false" loading="lazy"></button>
+      <img class="mal" src={img('mallet_left')} alt="" width="420" height="409" draggable="false" loading="lazy">
+    </div>
+    <div class="shopnote"><p aria-live="polite" class="lg" data-b="shopNote">{live.shopStart}</p><button type="button" class="btn pill gold" data-undo hidden>{c.shop.undo}</button></div>
+  </div>
+  <div>
+    <div class="items">{SKINS.map((k) => <button type="button" class="item" data-skin={k.id} data-state={k.price ? 'far' : 'on'} aria-pressed={k.price ? 'false' : 'true'}><img src={img(`mo_${k.id}`)} alt="" width="120" height="84" loading="lazy"><span>{k[lang]}</span><span class="tag">{k.price ? `${live.price} ${k.price}` : live.inUse}</span><span class="bar" aria-hidden="true"><i></i></span></button>)}</div>
+    <div class="pair">{c.shop.notes.map(([h, p]: string[]) => <div><h3 class="d h3">{h}</h3><p>{p}</p></div>)}</div>
+  </div>
+</div></section>
+
+<section class="cal-sec"><div class="wrap section two">
+  <div class="calbox">
+    <div class="pad">
+      <div class:list={['sheet1', { hot: day.hot }]} aria-live="polite">
+        <div class="mon"><span data-b="month">{day.month}</span></div>
+        <div class="d num" data-b="day">{day.day}</div>
+        <div class="d dow" data-b="dow">{day.dow}</div>
+        <div class="lun"><div class="b lg" data-b="lunar">{day.lunar}</div><div data-b="bonus">{day.bonus}</div></div>
+      </div>
+      <button type="button" class="leaf" data-tear aria-label={c.cal.leaf}></button>
+    </div>
+    <div class="ctl" style="padding-top:6px"><button type="button" class="btn pill wood" data-tear>{c.cal.tear}</button><button type="button" class="btn pill line clear" data-bonus>{c.cal.bonus}</button></div>
+    <button type="button" class="btn textbtn" data-today style="visibility:hidden;margin-top:-14px">{c.cal.today}</button>
+  </div>
+  <div>
+    <h2 class="d h2 w">{c.cal.title}</h2>
+    <p class="lg" style="max-width:46ch;margin-top:14px">{c.cal.sub}</p>
+    <div class="oracle"><img src={img('item_xinxam')} alt={c.cal.tube} width="155" height="420" loading="lazy"><div><h3 class="d" style="font-size:30px;color:var(--red)">{c.cal.oracles}</h3><p class="d q">{c.cal.quote}</p><p style="max-width:44ch">{c.cal.packs}</p></div></div>
+  </div>
+</div></section>
+
+<section style="background:var(--card);overflow:hidden"><div class="wrap section">
+  <div class="sharehead"><h2 class="d h2 w">{c.share.title}</h2><p style="max-width:52ch">{c.share.sub} <span class="b" aria-live="polite" data-b="cardNote">{live.cardHint}</span></p></div>
+  <div class="fan">{CARD_KEYS.map((k, i) => <button type="button" class="card" data-card={k} aria-pressed="false"><img src={asset(`cards/${k}_${lang}.webp`)} alt={c.share.alts[i]} width="405" height="720" loading="lazy"></button>)}</div>
+</div></section>
+
+<section style="background:var(--mint)"><div class="wrap section">
+  <h2 class="d h2 w">{c.app.title}</h2>
+  <div class="four">{c.app.items.map(([shot, h, p, alt]: string[]) => <div class="phone"><img src={asset(`shots/${lang}-${shot}.webp`)} alt={alt} width="414" height="900" loading="lazy"><div><h3 class="d">{h}</h3><p>{p}</p></div></div>)}</div>
+</div></section>
+
+<section style="background:var(--mist)"><div class="wrap section two widrow">
+  <div class="stack">
+    <h2 class="d h2 w">{c.widgets.title}</h2>
+    <p style="max-width:40ch">{c.widgets.sub}</p>
+    <p class="b">{c.widgets.live[0]} <span data-b="taps">0</span>{c.widgets.live[1] ? ` ${c.widgets.live[1]}` : '.'}</p>
+  </div>
+  <div class="mist wid">
+    <img src={asset(`widgets/${lang}-merit_small.webp`)} alt={c.widgets.alts[0]} width="510" height="510" loading="lazy">
+    <button type="button" class="press" data-tap="widget" aria-label={c.widgets.small}><img src={asset(`widgets/${lang}-tap_small.webp`)} alt="" width="510" height="510" draggable="false" loading="lazy"></button>
+    <img class="big" src={asset(`widgets/${lang}-oracle_large.webp`)} alt={c.widgets.alts[1]} width="686" height="720" loading="lazy">
+    <button type="button" class="press med" data-tap="widget" aria-label={c.widgets.medium}><img src={asset(`widgets/${lang}-tap_medium.webp`)} alt="" width="720" height="336" draggable="false" loading="lazy"></button>
+  </div>
+</div></section>
+
+<section style="background:var(--cream);overflow:hidden"><div class="wrap section two flip">
+  <div class="stack">
+    <h2 class="d h2 w">{c.watch.title}</h2>
+    <p class="lg" style="max-width:46ch">{c.watch.sub}</p>
+    <ul class="dots">{c.watch.points.map((p: string) => <li>{p}</li>)}</ul>
+    <p class="fine">{c.watch.note}</p>
+  </div>
+  <div class="watch"><div class="case"><img src={asset(`shots/${lang}-watch.webp`)} alt={c.watch.alt} width="416" height="496" loading="lazy"></div></div>
+</div></section>
+
+<section style="background:var(--card)"><div class="wrap section">
+  <div class="two">
+    <div class="stack" style="gap:16px"><img src={img('mascot_bliss')} alt={c.promise.art} class="promise-img" width="520" height="449" loading="lazy" style="width:300px"><h2 class="co h2 w">{c.promise.title}</h2><p>{c.promise.sub}</p></div>
+    <ul class="co vows">{c.promise.items.map((p: string) => <li>{p}</li>)}</ul>
+  </div>
+  <div class="faq">
+    <div class="faqhead"><h2 class="co h2 w">{c.faq.title}</h2><img src={img('mascot_idle')} alt={c.faq.art} width="390" height="520" loading="lazy"></div>
+    <div class="pair">{c.faq.items.map(([q, a, stamp]: string[], i: number) => <div class="slip qa"><div class="q"><h3 class="d">{q}</h3><Stamp text={stamp} tilt={[-9, 7, 5, -6][i]} /></div><p>{a}</p></div>)}</div>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <div class="stack endcopy"><h2 class="d h2" data-b="endTitle">{c.end.title}</h2><p class="lg" style="max-width:44ch" data-b="endText">{c.end.text}</p><a href={APP_STORE[lang]} target="_blank" rel="noopener" class="btn pill big white">{t.store}</a></div>
+  <img src={img('mascot_wave')} alt={c.end.art} class="endimg" width="399" height="520" loading="lazy">
+</div></section>
+</div>
+</Base>
+<script>import '../scripts/home';</script>

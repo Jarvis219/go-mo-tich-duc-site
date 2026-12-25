@@ -1,21 +1,35 @@
 # Gõ Mõ Tích Đức · Merit Tap — site
 
-Static GitHub Pages site for the Gõ Mõ Tích Đức iOS app: landing page (`index.html` Vietnamese, `en/` English),
-privacy policy (`privacy/`) and support (`support/`), both bilingual with `#vi` / `#en` anchors.
+Astro site for the Gõ Mõ Tích Đức iOS app: landing page, support and privacy policy, in Vietnamese (`/`) and English (`/en/`).
 
-Live: https://jarvis219.github.io/go-mo-tich-duc-site/
+Live: https://go-mo.jarvistran.com (Vercel). The old address, https://jarvis219.github.io/go-mo-tich-duc-site/, redirects there.
 
-- No analytics, no trackers, no external JavaScript. Fonts from Google Fonts (Lora, Be Vietnam Pro). The landing page has
-  one small inline script: the tappable wooden fish (plays a CC0 mokugyo knock).
-- Links are relative so the site works under `/go-mo-tich-duc-site/`; only `404.html` uses root paths.
-
-## Rebuild
+## Commands
 
 ```sh
-python3 scripts/build_assets.py   # images from the app repo + generated originals + screenshots + share cards
-python3 scripts/build_pages.py    # every page, sitemap.xml, robots.txt (all copy lives in this script)
-python3 scripts/check_links.py    # every local href/src exists
+pnpm install
+pnpm dev       # local server
+pnpm build     # static site in dist/, then scripts/check-dist.mjs (links, images, one h1, canonical, hreflang)
+pnpm check     # type check
 ```
 
-`build_assets.py` reads `APP_DIR` (default `../go-mo-tich-duc`), `ART_DIR` (default `~/Downloads/go_mo`), `SHOTS_DIR`
-(simulator screenshots) and `CARDS_DIR` (PNGs from the app's `ShareCardRenderTests` with `TEST_RUNNER_SHARE_DIR`).
+Pushing `main` deploys the site on Vercel. It also runs `.github/workflows/pages.yml`, which publishes the redirect pages made by
+`scripts/build-redirects.mjs` to GitHub Pages (Pages source: "GitHub Actions"). Keep them: the app and the App Store listing link to the
+old address. The domain is set in `astro.config.mjs`, `public/robots.txt` and `scripts/build-redirects.mjs`.
+
+## Where things are
+
+- `src/data/` — all copy: `home.ts` (page text, web shop prices, everything the page script says), `support.ts`, `privacy.ts`,
+  `site.ts` (links, header/footer text, the policy's effective date).
+- `src/components/` — `Home`, `Support`, `Privacy`; `src/layouts/Base.astro` holds the head: canonical, hreflang, Open Graph, JSON-LD.
+- `src/scripts/` — the tappable fish, shop and calendar (`home.ts`), and the lunar calendar (`lunar.ts`, same algorithm as the app).
+- `src/styles/global.css` — design tokens and all styles. Fonts (Phudu, Charm, Be Vietnam Pro) are self-hosted from `@fontsource`.
+- `public/assets/` — images, built by `python3 scripts/build_assets.py` from the app repo (`APP_DIR`, default `../go-mo-tich-duc`),
+  the generated originals (`ART_DIR`) and simulator screenshots (`SHOTS_DIR`); `shots/*-watch.webp` come from the app's `trailer/scripts/watch_shots.sh`.
+
+## Rules
+
+- Keep `/privacy/` and `/support/`: the App Store listing and the app open them, with `#vi` or `#en`. `#en` redirects to the English page.
+- Numbers (33 badges, 540 oracles, x2/x3 days) must match the app.
+- Never joke about Buddha, monks or scripture; the joke is on office life.
+- No analytics, cookies or third-party requests: the page promises "no tracking".

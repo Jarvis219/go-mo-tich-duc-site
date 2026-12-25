@@ -1,0 +1,5 @@
+---
+interface Props { text: string; tilt: number }
+const { text, tilt } = Astro.props;
+---
+<span class="stamp d" aria-hidden="true" style={`--tilt:${tilt}deg`}><span set:html={text.split('|').join('<br>')} /></span>

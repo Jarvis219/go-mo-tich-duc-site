@@ -1,0 +1,20 @@
+# Publishes redirect pages at the old GitHub Pages address (the site itself is on Vercel). Pages source must be "GitHub Actions".
+name: Old address redirects
+on:
+  push:
+    branches: [main]
+    paths: [scripts/build-redirects.mjs, .github/workflows/pages.yml]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/build-redirects.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: redirects }
+      - id: deployment
+        uses: actions/deploy-pages@v5

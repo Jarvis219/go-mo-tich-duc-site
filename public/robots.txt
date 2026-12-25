@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://go-mo.jarvistran.com/sitemap-index.xml

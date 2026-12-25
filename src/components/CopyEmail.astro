@@ -1,0 +1,15 @@
+---
+import { EMAIL, UI, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const t = UI[Astro.props.lang];
+---
+<button type="button" class="btn pill copybtn" data-copy={EMAIL} data-ok={t.copied} data-no={t.copyFail} aria-live="polite">{t.copy}</button>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.textContent; let timer = 0;
+    const say = (text: string) => { b.textContent = text; clearTimeout(timer); timer = window.setTimeout(() => (b.textContent = label), 2400); };
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); say(b.dataset.ok!); } catch { say(b.dataset.no!); }
+    });
+  });
+</script>

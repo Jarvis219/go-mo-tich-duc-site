@@ -1,0 +1,28 @@
+---
+import '@fontsource/be-vietnam-pro/latin-400.css';
+import '@fontsource/be-vietnam-pro/latin-600.css';
+import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+import '@fontsource/phudu/latin-800.css';
+import '@fontsource/phudu/vietnamese-800.css';
+import '../styles/global.css';
+import { img, url } from '../data/site';
+---
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Gõ Mõ Tích Đức</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href={url('assets/favicon-32.png')}>
+</head>
+<body>
+<main class="page"><div class="wrap" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center">
+  <img src={img('mascot_dizzy')} alt="" width="491" height="520" style="width:220px">
+  <h1 class="d w" style="font-size:96px">404</h1>
+  <p class="lg">Trang này không có trong sổ.<br><span lang="en">This page isn't in the ledger.</span></p>
+  <div class="ctl"><a class="btn pill wood" style="color:var(--card)" href={url('')}>Về trang chủ</a><a class="btn pill line" style="min-height:48px" href={url('en/')} lang="en">Home in English</a></div>
+</div></main>
+</body>
+</html>

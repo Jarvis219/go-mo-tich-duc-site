@@ -1,0 +1,84 @@
+---
+import '@fontsource/be-vietnam-pro/latin-400.css';
+import '@fontsource/be-vietnam-pro/latin-500.css';
+import '@fontsource/be-vietnam-pro/latin-600.css';
+import '@fontsource/be-vietnam-pro/latin-800.css';
+import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+import '@fontsource/be-vietnam-pro/vietnamese-800.css';
+import '@fontsource/phudu/latin-700.css';
+import '@fontsource/phudu/latin-800.css';
+import '@fontsource/phudu/latin-900.css';
+import '@fontsource/phudu/vietnamese-700.css';
+import '@fontsource/phudu/vietnamese-800.css';
+import '@fontsource/phudu/vietnamese-900.css';
+import '@fontsource/charm/latin-700.css';
+import '@fontsource/charm/vietnamese-700.css';
+import '../styles/global.css';
+import phuduLa from '@fontsource/phudu/files/phudu-latin-900-normal.woff2?url';
+import { APP_STORE, EMAIL, UI, img, pagePath, url, type Lang, type PageKey } from '../data/site';
+
+interface Props { lang: Lang; page: PageKey; title: string; description: string; schema?: object[] }
+const { lang, page, title, description, schema = [] } = Astro.props;
+const t = UI[lang], other: Lang = lang === 'vi' ? 'en' : 'vi';
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const canonical = abs(pagePath(lang, page)), og = abs(`assets/og-${lang}.jpg`);
+const graph = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': abs('') + '#site', url: abs(''), name: 'Gõ Mõ Tích Đức', alternateName: 'Merit Tap', inLanguage: ['vi', 'en'] },
+  ...(page === 'home' ? [] : [{ '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.name, item: abs(pagePath(lang, 'home')) },
+    { '@type': 'ListItem', position: 2, name: t[page as 'support' | 'privacy'], item: canonical } ] }]),
+  ...schema ] };
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="alternate" hreflang="vi" href={abs(pagePath('vi', page))}>
+<link rel="alternate" hreflang="en" href={abs(pagePath('en', page))}>
+<link rel="alternate" hreflang="x-default" href={abs(pagePath('vi', page))}>
+<meta name="theme-color" content="#6B4426">
+<meta name="apple-itunes-app" content="app-id=6825687058">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gõ Mõ Tích Đức · Merit Tap">
+<meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={og}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href={url('assets/favicon-32.png')}>
+<link rel="apple-touch-icon" href={url('assets/apple-touch-icon.png')}>
+<link rel="preload" as="font" type="font/woff2" href={phuduLa} crossorigin>
+<link rel="sitemap" href={url('sitemap-index.xml')}>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+<slot name="head" />
+</head>
+<body style={`--bg-paper:url("${img('bg_paper')}");--bg-mist:url("${img('bg_mist')}")`}>
+<div class="page">
+<header class="head"><div class="wrap">
+  <a class="brand" href={url(pagePath(lang, 'home'))}><img src={img('icon')} alt="" width="52" height="52"><span class="d">{t.name}</span></a>
+  <nav>
+    <a class="lang" href={url(pagePath(other, page))} hreflang={other} lang={other}><span class="hide-s">{t.other}</span><span class="only-s" aria-label={t.other}>{t.otherShort}</span></a>
+    <a class="btn pill gold" href={APP_STORE[lang]} target="_blank" rel="noopener">{t.get}</a>
+  </nav>
+</div></header>
+<main id="top"><slot /></main>
+<footer class="foot"><div class="wrap">
+  <nav>
+    <a href={url(pagePath(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{t.privacy}</a>
+    <a href={url(pagePath(lang, 'support'))} aria-current={page === 'support' ? 'page' : undefined}>{t.support}</a>
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+  </nav>
+  <div>{t.rights}</div>
+</div></footer>
+</div>
+</body>
+</html>
