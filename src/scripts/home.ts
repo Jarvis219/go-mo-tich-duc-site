@@ -144,3 +144,15 @@ all<HTMLButtonElement>('[data-card]').forEach((b) => b.addEventListener('click',
 
 showDay();
 render();
+
+// The trailer loads only when asked for: the tall cut on phones, the wide one elsewhere.
+const film = one('[data-film]'), poster = film.querySelector('a')!;
+poster.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const video = document.createElement('video');
+  video.src = matchMedia('(max-width:700px)').matches ? poster.dataset.tall! : poster.href;
+  video.controls = video.autoplay = video.playsInline = true;
+  video.setAttribute('aria-label', poster.getAttribute('aria-label')!);
+  poster.replaceWith(video); video.focus(); video.play().catch(() => {});
+});

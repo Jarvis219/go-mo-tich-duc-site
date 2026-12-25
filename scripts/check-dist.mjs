@@ -6,7 +6,7 @@ const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return
 const pages = walk(DIST).filter((f) => f.endsWith('.html'));
 for (const f of pages) {
   const html = readFileSync(f, 'utf8'), name = relative(DIST, f);
-  const refs = [...html.matchAll(/(?:href|src|data-sound)="([^"]+)"|url\((?:"|&quot;|&#34;)?([^)"&]+)/g)].map((m) => m[1] ?? m[2]);
+  const refs = [...html.matchAll(/(?:href|src|srcset|data-sound|data-tall)="([^"]+)"|url\((?:"|&quot;|&#34;)?([^)"&]+)/g)].map((m) => m[1] ?? m[2]);
   for (const ref of refs) {
     if (/^(https?:|mailto:|#|data:)/.test(ref)) continue;
     if (!ref.startsWith(`${BASE}/`)) { bad.push(`${name}: outside the base path: ${ref}`); continue; }

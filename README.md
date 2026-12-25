@@ -24,6 +24,7 @@ old address. The domain is set in `astro.config.mjs`, `public/robots.txt` and `s
 - `src/components/` — `Home`, `Support`, `Privacy`; `src/layouts/Base.astro` holds the head: canonical, hreflang, Open Graph, JSON-LD.
 - `src/scripts/` — the tappable fish, shop and calendar (`home.ts`), and the lunar calendar (`lunar.ts`, same algorithm as the app).
 - `src/styles/global.css` — design tokens and all styles. Fonts (Phudu, Charm, Be Vietnam Pro) are self-hosted from `@fontsource`.
+- `public/assets/video/` — web copies of the app trailer and their posters, made by `bash scripts/import_trailer.sh` (needs ffmpeg and the rendered trailers).
 - `public/assets/` — images, built by `python3 scripts/build_assets.py` from the app repo (`APP_DIR`, default `../go-mo-tich-duc`),
   the generated originals (`ART_DIR`) and simulator screenshots (`SHOTS_DIR`); `shots/*-watch.webp` come from the app's `trailer/scripts/watch_shots.sh`.
 

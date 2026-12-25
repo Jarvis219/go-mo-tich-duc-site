@@ -61,6 +61,7 @@ export const HOME: Record<Lang, any> = {
     fine: 'Miễn phí, cho iPhone, iPad từ iOS 17 và Apple Watch. Không quảng cáo, không tài khoản, offline 100%.',
     tap: 'Gõ mõ', beads: 'cú. Gõ từng cái, hoặc giữ để niệm.', vent: 'Xả một cái, −1',
     slip: { title: 'Phiếu công đức', to: 'Cấp cho', who: 'Người phàm', taps: 'đã gõ {n} cú', balance: 'Số dư tâm linh', earned: 'Đã thu', karma: 'Nghiệp', spent: 'Đã tiêu', reset: 'Xé phiếu, gõ lại từ đầu', clerk: 'Capybara đội búp sen, thủ quỹ của chùa' },
+    trailer: { title: '36 giây, đỡ phải đọc', sub: 'Từ tin nhắn 17:58 của sếp đến cú gõ đầu tiên. Có tiếng mõ, nhớ đeo tai nghe nếu đang họp.', play: 'Xem trailer', name: 'Trailer app Gõ Mõ Tích Đức' },
     how: {
       title: 'Cách tích đức', sub: 'Công đức là tiền tệ duy nhất. Gõ thì có, xả thì mất, tiêu thì ra Chùa Shop.', art: 'Capybara thủ quỹ vui vẻ', head: ['Việc bạn làm', 'Công đức'],
       rows: [
@@ -106,6 +107,7 @@ export const HOME: Record<Lang, any> = {
     fine: 'Free, for iPhone and iPad on iOS 17 or later, and Apple Watch. No ads, no account, 100% offline.',
     tap: 'Tap the wooden fish', beads: 'taps. Tap away, or hold to chant.', vent: 'Vent once, −1',
     slip: { title: 'Merit slip', to: 'Issued to', who: 'Mere Mortal', taps: '{n} taps', balance: 'Spiritual balance', earned: 'Earned', karma: 'Karma', spent: 'Spent', reset: 'Tear it up and start over', clerk: 'A capybara with a lotus bud on its head, the temple treasurer' },
+    trailer: { title: '36 seconds, no reading', sub: "From the boss's 17:58 message to the first tap. It has sound, so wear headphones if you're in a meeting.", play: 'Watch the trailer', name: 'Merit Tap app trailer' },
     how: {
       title: 'How merit works', sub: 'Merit is the only currency. Tapping earns it, venting costs it, and the temple shop takes the rest.', art: 'The capybara treasurer in a good mood', head: ['What you do', 'Merit'],
       rows: [

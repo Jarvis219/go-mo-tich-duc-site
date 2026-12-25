@@ -14,6 +14,8 @@ const schema = [
     applicationCategory: 'EntertainmentApplication', url: new URL(url(lang === 'en' ? 'en/' : ''), Astro.site).href, installUrl: APP_STORE[lang], downloadUrl: APP_STORE[lang], image: abs('img/icon.webp'),
     screenshot: ['home', 'shop', 'ledger', 'stats'].map((k) => abs(`shots/${lang}-${k}.webp`)), inLanguage: ['vi', 'en'], isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Organization', name: 'Jarvis 219 Studio' } },
+  { '@type': 'VideoObject', name: c.trailer.name, description: c.trailer.sub, thumbnailUrl: abs(`video/trailer-${lang}-16x9.jpg`), contentUrl: abs(`video/trailer-${lang}-16x9.mp4`),
+    uploadDate: '2026-12-25T00:00:00+07:00', duration: 'PT36S', inLanguage: lang },
   { '@type': 'FAQPage', mainEntity: c.faq.items.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
@@ -63,6 +65,19 @@ const schema = [
       <button type="button" class="btn textbtn" data-reset style="visibility:hidden">{c.slip.reset}</button></div>
       <div class="clerk"><img class="halo" src={img('fx_halo')} alt="" width="417" height="420"><img class="face" src={img('mascot_idle')} alt={c.slip.clerk} width="390" height="520"><img class="lo" src={img('fx_lotus')} alt="" width="420" height="297"><img class="lo" src={img('fx_lotus')} alt="" width="420" height="297"></div>
     </div>
+  </div>
+</div></section>
+
+<section style="background:var(--cream)"><div class="wrap section two">
+  <div class="stack">
+    <h2 class="d h2 w">{c.trailer.title}</h2>
+    <p class="lg" style="max-width:36ch">{c.trailer.sub}</p>
+  </div>
+  <div class="film" data-film>
+    <a href={asset(`video/trailer-${lang}-16x9.mp4`)} data-tall={asset(`video/trailer-${lang}-9x16.mp4`)} aria-label={c.trailer.play}>
+      <picture><source media="(max-width:700px)" srcset={asset(`video/trailer-${lang}-9x16.jpg`)} width="720" height="1280"><img src={asset(`video/trailer-${lang}-16x9.jpg`)} alt="" width="1280" height="720" loading="lazy"></picture>
+      <span class="btn play"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>{c.trailer.play}</span></span>
+    </a>
   </div>
 </div></section>
 
