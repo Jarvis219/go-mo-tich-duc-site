@@ -1,0 +1,355 @@
+{
+  "discount": 30,
+  "leadDays": 7,
+  "sets": {
+    "christmas": [
+      {
+        "slot": "mo",
+        "key": "noel",
+        "price": 4000,
+        "vi": "Mõ đội mũ Noel",
+        "en": "Santa fish"
+      },
+      {
+        "slot": "background",
+        "key": "noel",
+        "price": 5000,
+        "vi": "Góc Giáng sinh",
+        "en": "Christmas corner"
+      },
+      {
+        "slot": "fx",
+        "key": "snow",
+        "price": 2000,
+        "vi": "Bông tuyết",
+        "en": "Snowflake"
+      },
+      {
+        "slot": "outfit",
+        "key": "noel",
+        "price": 4000,
+        "vi": "Tuần lộc công sở",
+        "en": "Reindeer"
+      }
+    ],
+    "tet": [
+      {
+        "slot": "mo",
+        "key": "banhchung",
+        "price": 5000,
+        "vi": "Mõ bánh chưng",
+        "en": "Bánh chưng fish"
+      },
+      {
+        "slot": "pack",
+        "key": "tet",
+        "price": 6000,
+        "vi": "Gói Tết",
+        "en": "Tết pack"
+      },
+      {
+        "slot": "background",
+        "key": "tet",
+        "price": 5000,
+        "vi": "Sáng mùng Một",
+        "en": "Tết morning"
+      },
+      {
+        "slot": "fx",
+        "key": "mai",
+        "price": 2000,
+        "vi": "Hoa mai",
+        "en": "Apricot blossom"
+      },
+      {
+        "slot": "outfit",
+        "key": "tet",
+        "price": 4000,
+        "vi": "Áo Tết lì xì",
+        "en": "Tết best"
+      }
+    ],
+    "halloween": [
+      {
+        "slot": "mo",
+        "key": "halloween",
+        "price": 5000,
+        "vi": "Mõ bí ngô",
+        "en": "Pumpkin fish"
+      },
+      {
+        "slot": "sound",
+        "key": "halloween",
+        "price": 4000,
+        "vi": "Gõ bí ngô",
+        "en": "Pumpkin thump"
+      },
+      {
+        "slot": "outfit",
+        "key": "halloween",
+        "price": 3000,
+        "vi": "Ma ga giường",
+        "en": "Bedsheet ghost"
+      }
+    ],
+    "hungKings": [
+      {
+        "slot": "mo",
+        "key": "hungvuong",
+        "price": 6000,
+        "vi": "Mõ trống đồng",
+        "en": "Bronze drum fish"
+      },
+      {
+        "slot": "sound",
+        "key": "hungvuong",
+        "price": 4000,
+        "vi": "Trống đồng",
+        "en": "Bronze drum"
+      },
+      {
+        "slot": "background",
+        "key": "hungvuong",
+        "price": 5000,
+        "vi": "Đồi cọ trung du",
+        "en": "Palm hills"
+      },
+      {
+        "slot": "outfit",
+        "key": "hungvuong",
+        "price": 3000,
+        "vi": "Mâm bánh chưng bánh dày",
+        "en": "Bánh chưng, bánh dày"
+      }
+    ],
+    "vnWomensDay": [
+      {
+        "slot": "mo",
+        "key": "phunu",
+        "price": 5000,
+        "vi": "Mõ hoa hồng phấn",
+        "en": "Blossom fish"
+      },
+      {
+        "slot": "background",
+        "key": "phunu",
+        "price": 5000,
+        "vi": "Gánh hoa phố",
+        "en": "Flower baskets"
+      },
+      {
+        "slot": "outfit",
+        "key": "phunu",
+        "price": 3000,
+        "vi": "Cành sen 20/10",
+        "en": "Lotus bearer"
+      }
+    ],
+    "nationalDay": [
+      {
+        "slot": "mo",
+        "key": "quockhanh",
+        "price": 6000,
+        "vi": "Mõ bông lúa vàng",
+        "en": "Golden rice fish"
+      },
+      {
+        "slot": "background",
+        "key": "quockhanh",
+        "price": 5000,
+        "vi": "Phố thu tháng Chín",
+        "en": "Autumn street"
+      },
+      {
+        "slot": "outfit",
+        "key": "quockhanh",
+        "price": 3000,
+        "vi": "Khăn đỏ đèn lồng",
+        "en": "Red scarf, lantern"
+      }
+    ],
+    "childrensDay": [
+      {
+        "slot": "mo",
+        "key": "thieunhi",
+        "price": 5000,
+        "vi": "Mõ đồ chơi gỗ",
+        "en": "Toy fish"
+      },
+      {
+        "slot": "sound",
+        "key": "thieunhi",
+        "price": 4000,
+        "vi": "Đồ chơi gỗ",
+        "en": "Toy blocks"
+      },
+      {
+        "slot": "background",
+        "key": "thieunhi",
+        "price": 5000,
+        "vi": "Đồng cỏ thả diều",
+        "en": "Kite field"
+      },
+      {
+        "slot": "outfit",
+        "key": "thieunhi",
+        "price": 3000,
+        "vi": "Mũ chong chóng",
+        "en": "Propeller cap"
+      }
+    ],
+    "midAutumn": [
+      {
+        "slot": "mo",
+        "key": "trungthu",
+        "price": 5000,
+        "vi": "Mõ bánh nướng",
+        "en": "Mooncake fish"
+      },
+      {
+        "slot": "sound",
+        "key": "trungthu",
+        "price": 4000,
+        "vi": "Trống lân",
+        "en": "Lion dance drum"
+      },
+      {
+        "slot": "background",
+        "key": "trungthu",
+        "price": 5000,
+        "vi": "Hiên trăng rằm",
+        "en": "Full-moon porch"
+      },
+      {
+        "slot": "fx",
+        "key": "lantern",
+        "price": 2000,
+        "vi": "Lồng đèn",
+        "en": "Lantern"
+      },
+      {
+        "slot": "outfit",
+        "key": "trungthu",
+        "price": 3000,
+        "vi": "Đèn cá chép",
+        "en": "Carp lantern"
+      }
+    ],
+    "newYear": [
+      {
+        "slot": "background",
+        "key": "newyear",
+        "price": 5000,
+        "vi": "Mái nhà đầu năm",
+        "en": "New Year rooftops"
+      },
+      {
+        "slot": "fx",
+        "key": "firework",
+        "price": 2000,
+        "vi": "Pháo hoa",
+        "en": "Firework"
+      },
+      {
+        "slot": "outfit",
+        "key": "newyear",
+        "price": 3000,
+        "vi": "Mũ tiệc năm mới",
+        "en": "Party hat"
+      }
+    ],
+    "reunification": [
+      {
+        "slot": "background",
+        "key": "304",
+        "price": 5000,
+        "vi": "Tàu Bắc Nam",
+        "en": "North–South train"
+      },
+      {
+        "slot": "outfit",
+        "key": "304",
+        "price": 3000,
+        "vi": "Bồ câu hoà bình",
+        "en": "Peace dove"
+      }
+    ],
+    "teachersDay": [
+      {
+        "slot": "background",
+        "key": "nhagiao",
+        "price": 5000,
+        "vi": "Lớp học cũ",
+        "en": "Classroom"
+      },
+      {
+        "slot": "outfit",
+        "key": "nhagiao",
+        "price": 3000,
+        "vi": "Nhà giáo Tĩnh",
+        "en": "Teacher"
+      }
+    ],
+    "womensDay": [
+      {
+        "slot": "fx",
+        "key": "rose",
+        "price": 2000,
+        "vi": "Hoa hồng",
+        "en": "Rose"
+      },
+      {
+        "slot": "outfit",
+        "key": "women",
+        "price": 3000,
+        "vi": "Bó hoa 8/3",
+        "en": "Bouquet"
+      }
+    ],
+    "kitchenGods": [
+      {
+        "slot": "outfit",
+        "key": "ongtao",
+        "price": 3000,
+        "vi": "Ôm cá chép",
+        "en": "Carp on duty"
+      }
+    ],
+    "valentine": [
+      {
+        "slot": "outfit",
+        "key": "valentine",
+        "price": 3000,
+        "vi": "Sô-cô-la tự mua",
+        "en": "Chocolates for one"
+      }
+    ],
+    "labourDay": [
+      {
+        "slot": "outfit",
+        "key": "laodong",
+        "price": 3000,
+        "vi": "Mũ bảo hộ",
+        "en": "Hard hat"
+      }
+    ],
+    "doanNgo": [
+      {
+        "slot": "outfit",
+        "key": "doanngo",
+        "price": 3000,
+        "vi": "Chén rượu nếp",
+        "en": "Sticky rice wine"
+      }
+    ],
+    "vuLan": [
+      {
+        "slot": "outfit",
+        "key": "vulan",
+        "price": 3000,
+        "vi": "Bông hồng Vu Lan",
+        "en": "Vu Lan rose"
+      }
+    ]
+  }
+}

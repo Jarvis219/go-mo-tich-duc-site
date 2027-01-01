@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Stamp from './Stamp.astro';
-import { APP_STORE, UI, img, url, type Lang } from '../data/site';
+import { APP_STORE, UI, img, pagePath, url, type Lang } from '../data/site';
 import { CARD_KEYS, HOME, LIVE, SKINS } from '../data/home';
+import { TEASER } from '../data/holidays';
 import { dayInfo } from '../scripts/lunar';
+import { seasonName } from '../data/seasons';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const c = HOME[lang], live = LIVE[lang], t = UI[lang], day = dayInfo(0, lang);
+const c = HOME[lang], live = LIVE[lang], t = UI[lang], teaser = TEASER[lang], day = dayInfo(0, lang);
 const asset = (p: string) => url(`assets/${p}`), abs = (p: string) => new URL(asset(p), Astro.site).href;
 const slipTaps = c.slip.taps.split('{n}');
 const schema = [
@@ -21,7 +23,7 @@ const schema = [
 ---
 <Base lang={lang} page="home" title={c.title} description={c.description} schema={schema}>
 <div data-home data-img={img('*')} data-sound={asset('audio/mo.m4a')}>
-<section class="paper"><div class="wrap hero-wrap">
+<section class="paper hero-sec"><div class="falling" data-falling aria-hidden="true"></div><div class="wrap hero-wrap">
   <h1 class="d h1"><span>{c.h1[0]}</span> <span><span class="sign">+</span>{c.h1[1]}</span></h1>
   <div class="hero">
     <div class="copy">
@@ -67,6 +69,14 @@ const schema = [
     </div>
   </div>
 </div></section>
+<script is:inline define:vars={{ images: img('*') }}>
+if (window.__season) {
+  const { mo, outfit, fx } = window.__season, image = (name) => images.replace('*', name);
+  if (mo) document.querySelector('.hero-stage .mo').src = image(mo);
+  if (outfit) document.querySelector('.clerk .face').src = image(outfit);
+  if (fx) document.querySelector('[data-falling]').innerHTML = Array.from({ length: 12 }, (_, i) => `<img src="${image(fx)}" alt="" style="left:${(i * 37 + 5) % 96}%;--s:${22 + (i * 13) % 22}px;--t:${11 + (i * 5) % 8}s;--d:-${(i * 7) % 19}s">`).join('');
+}
+</script>
 
 <section style="background:var(--cream)"><div class="wrap section two">
   <div class="stack">
@@ -107,6 +117,12 @@ const schema = [
     <div class="items">{SKINS.map((k) => <button type="button" class="item" data-skin={k.id} data-state={k.price ? 'far' : 'on'} aria-pressed={k.price ? 'false' : 'true'}><img src={img(`mo_${k.id}`)} alt="" width="120" height="84" loading="lazy"><span>{k[lang]}</span><span class="tag">{k.price ? `${live.price} ${k.price}` : live.inUse}</span><span class="bar" aria-hidden="true"><i></i></span></button>)}</div>
     <div class="pair">{c.shop.notes.map(([h, p]: string[]) => <div><h3 class="d h3">{h}</h3><p>{p}</p></div>)}</div>
   </div>
+</div></section>
+
+<section style="background:var(--card)"><div class="wrap section">
+  <div class="sharehead"><h2 class="d h2 w">{teaser.title}</h2><p style="max-width:52ch">{teaser.sub}</p></div>
+  <div class="four">{(['tet', 'hungKings', 'midAutumn', 'christmas'] as const).map((k) => <a class="setcard" href={`${url(pagePath(lang, 'holidays'))}#${k}`}><img src={asset(`holidays/${k}.webp`)} alt="" width="880" height="560" loading="lazy"><span class="d">{seasonName(k, lang)}</span></a>)}</div>
+  <p style="margin-top:32px"><a class="btn pill wood" style="color:var(--card)" href={url(pagePath(lang, 'holidays'))}>{teaser.link}</a></p>
 </div></section>
 
 <section class="cal-sec"><div class="wrap section two">

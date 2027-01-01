@@ -1,6 +1,6 @@
 # Gõ Mõ Tích Đức · Merit Tap — site
 
-Astro site for the Gõ Mõ Tích Đức iOS app: landing page, support and privacy policy, in Vietnamese (`/`) and English (`/en/`).
+Astro site for the Gõ Mõ Tích Đức iOS app: landing page, holiday calendar, support and privacy policy, in Vietnamese (`/`) and English (`/en/`).
 
 Live: https://go-mo.jarvistran.com (Vercel). The old address, https://jarvis219.github.io/go-mo-tich-duc-site/, redirects there.
 
@@ -20,9 +20,13 @@ old address. The domain is set in `astro.config.mjs`, `public/robots.txt` and `s
 ## Where things are
 
 - `src/data/` — all copy: `home.ts` (page text, web shop prices, everything the page script says), `support.ts`, `privacy.ts`,
-  `site.ts` (links, header/footer text, the policy's effective date).
+  `holidays.ts` (holiday dates and the `/ngay-le/`, `/en/holidays/` page), `seasons.ts` (the seasonal dress), `site.ts` (links, header/footer text, the policy's effective date).
 - `src/components/` — `Home`, `Support`, `Privacy`; `src/layouts/Base.astro` holds the head: canonical, hreflang, Open Graph, JSON-LD.
 - `src/scripts/` — the tappable fish, shop and calendar (`home.ts`), and the lunar calendar (`lunar.ts`, same algorithm as the app).
+- Seasonal dress: while a holiday's sale is on (same windows as the app), a small inline script in `Base.astro` sets `data-season` on
+  `<html>` and the page takes that set's background, mõ, costume, effect and sound. Preview any of them with `?le=tet`, `?le=christmas`…
+  (keys are in `src/data/holidays.json`). The table covers this year and the next three: rebuild at least once a year.
+- `python3 scripts/import_holidays.py` (Pillow, ffmpeg) rebuilds `holidays.json`, the set pictures and the sounds from the app repo.
 - `src/styles/global.css` — design tokens and all styles. Fonts (Phudu, Charm, Be Vietnam Pro) are self-hosted from `@fontsource`.
 - `public/assets/video/` — web copies of the app trailer and their posters, made by `bash scripts/import_trailer.sh` (needs ffmpeg and the rendered trailers).
 - `public/assets/` — images, built by `python3 scripts/build_assets.py` from the app repo (`APP_DIR`, default `../go-mo-tich-duc`),

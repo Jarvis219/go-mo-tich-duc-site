@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Stamp from './Stamp.astro';
+import { APP_STORE, UI, img, url, type Lang } from '../data/site';
+import { HOLIDAYS, PAGE, SETS, YEARS, dateOf, setPrice, shortDate, weekday } from '../data/holidays';
+import { seasonName } from '../data/seasons';
+interface Props { lang: Lang }
+const { lang } = Astro.props, c = PAGE[lang], t = UI[lang];
+const num = (n: number) => n.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
+const sets = HOLIDAYS.filter((h) => (SETS[h.key]?.length ?? 0) > 1), lones = HOLIDAYS.filter((h) => SETS[h.key]?.length === 1);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const rows = HOLIDAYS.map((h) => ({ h, dates: YEARS.map((y) => dateOf(h, y)) })).sort((a, b) => +a.dates[0] - +b.dates[0]);
+const schema = [
+  { '@type': 'FAQPage', mainEntity: c.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} page="holidays" title={c.title} description={c.description} schema={schema} ogName="og-holidays">
+<section class="paper side"><div class="wrap top2">
+  <div class="stack lead">
+    <h1 class="co long">{c.h1}</h1>
+    <p class="lead1" style="max-width:40ch">{c.lead}</p>
+    <p class="lg b" data-next data-text={c.next} data-today={c.today} style="min-height:31px"></p>
+  </div>
+  <img src={img('mascot_idle_tet')} alt={c.art} class="hero-img" width="400" height="520" fetchpriority="high">
+</div></section>
+
+<section style="background:var(--card)"><div class="wrap section">
+  <div class="sharehead"><h2 class="d h2 w">{c.table.title}</h2><p style="max-width:52ch">{c.table.sub}</p></div>
+  <div class="tablebox" tabindex="0" role="region" aria-label={c.table.title}><table class="hol">
+    <thead><tr><th scope="col">{c.table.head[0]}</th><th scope="col">{c.table.head[1]}</th>{YEARS.map((y) => <th scope="col">{c.table.solar} {y}</th>)}</tr></thead>
+    <tbody>{rows.map(({ h, dates }) => <tr data-row data-dates={dates.map(iso).join(' ')} data-name={h[lang]}>
+      <th scope="row">{SETS[h.key]?.length > 1 ? <a href={`#${h.key}`}>{h[lang]}</a> : h[lang]}</th>
+      <td>{h.lunar ? (lang === 'vi' ? `${h.lunar[0]}/${h.lunar[1]}` : `${h.lunar[1]}/${h.lunar[0]}`) : '–'}</td>
+      {dates.map((d) => <td><time datetime={iso(d)}>{shortDate(d, lang)}</time><small>{weekday(d, lang)}</small></td>)}
+    </tr>)}</tbody>
+  </table></div>
+</div></section>
+
+<section style="background:var(--cream)"><div class="wrap section">
+  <div class="sharehead"><h2 class="d h2 w">{c.sets.title}</h2><p style="max-width:56ch">{c.sets.sub}</p></div>
+  <div class="sets">{sets.map((h) => { const items = SETS[h.key], name = seasonName(h.key, lang), sound = items.find((i) => i.slot === 'sound'); return <article class="set" id={h.key}>
+    <img src={url(`assets/holidays/${h.key}.webp`)} alt={c.sets.alt.replace('{name}', name)} width="880" height="560" loading="lazy">
+    <div class="in"><h3 class="d">{name}</h3>
+      <ul>{items.map((i) => <li><span>{i[lang]}</span><span>{c.slots[i.slot]}</span></li>)}</ul>
+      {sound && <button type="button" class="btn pill line" data-listen={url(`assets/audio/${sound.key}.m4a`)}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>{c.sets.listen}</span></button>}
+      <p class="sum2"><strong>{c.sets.price.replace('{p}', num(setPrice(items)))}</strong>, {c.sets.was.replace('{p}', num(items.reduce((n, i) => n + i.price, 0)))}</p></div>
+  </article>; })}</div>
+  <h3 class="d h3 w" style="margin-top:72px;font-size:34px">{c.sets.lone}</h3><p>{c.sets.loneText}</p>
+  <div class="lones">{lones.map((h) => <div class="setcard" id={h.key}><img src={url(`assets/holidays/${h.key}.webp`)} alt="" width="880" height="560" loading="lazy"><div><div class="d">{seasonName(h.key, lang)}</div><p>{SETS[h.key][0][lang]}</p></div></div>)}</div>
+</div></section>
+
+<section class="paper side"><div class="wrap section inapp">
+  <div class="stack"><h2 class="d h2 w">{c.app.title}</h2><p class="lg">{c.app.text}</p></div>
+  {['holiday', 'set'].map((shot, i) => <img src={url(`assets/shots/${lang}-${shot}.webp`)} alt={c.app.alt[i]} width="414" height="900" loading="lazy">)}
+</div></section>
+
+<section style="background:var(--card)"><div class="wrap section"><div class="faq" style="margin-top:0">
+  <div class="faqhead"><h2 class="co h2 w">{c.faq.title}</h2><img src={img('mascot_idle')} alt={c.faq.art} width="390" height="520" loading="lazy"></div>
+  <div class="pair">{c.faq.items.map(([q, a, stamp], i) => <div class="slip qa"><div class="q"><h3 class="d">{q}</h3><Stamp text={stamp} tilt={[-9, 7, 5, -6, 8, -5][i]} /></div><p>{a}</p></div>)}</div>
+</div></div></section>
+
+<section class="end"><div class="wrap">
+  <div class="stack endcopy"><h2 class="d h2">{c.end.title}</h2><p class="lg" style="max-width:44ch">{c.end.text}</p><a href={APP_STORE[lang]} target="_blank" rel="noopener" class="btn pill big white">{t.store}</a></div>
+  <img src={img('mascot_wave')} alt={c.end.art} class="endimg" width="399" height="520" loading="lazy">
+</div></section>
+</Base>
+<script>
+  // Points at the next holiday in the table, counted from the visitor's own date.
+  const now = new Date(), midnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const coming = [...document.querySelectorAll<HTMLElement>('[data-row]')]
+    .flatMap((row) => row.dataset.dates!.split(' ').map((d) => ({ row, days: Math.round((Date.parse(d) - midnight) / 864e5) })))
+    .filter((x) => x.days >= 0).sort((a, b) => a.days - b.days)[0];
+  if (coming) {
+    const line = document.querySelector<HTMLElement>('[data-next]')!;
+    coming.row.classList.add('next');
+    line.textContent = (coming.days ? line.dataset.text! : line.dataset.today!).replace('{name}', coming.row.dataset.name!).replace('{n}', String(coming.days));
+  }
+  document.querySelectorAll<HTMLElement>('[data-listen]').forEach((b) => b.addEventListener('click', () => { void new Audio(b.dataset.listen!).play(); }));
+</script>

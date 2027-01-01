@@ -19,16 +19,18 @@ import '../styles/global.css';
 import phuduLa from '@fontsource/phudu/files/phudu-latin-900-normal.woff2?url';
 import { APP_STORE, EMAIL, UI, img, pagePath, url, type Lang, type PageKey } from '../data/site';
 
-interface Props { lang: Lang; page: PageKey; title: string; description: string; schema?: object[] }
-const { lang, page, title, description, schema = [] } = Astro.props;
+import { seasonTable } from '../data/seasons';
+
+interface Props { lang: Lang; page: PageKey; title: string; description: string; schema?: object[]; ogName?: string }
+const { lang, page, title, description, schema = [], ogName = 'og' } = Astro.props;
 const t = UI[lang], other: Lang = lang === 'vi' ? 'en' : 'vi';
 const abs = (path: string) => new URL(url(path), Astro.site).href;
-const canonical = abs(pagePath(lang, page)), og = abs(`assets/og-${lang}.jpg`);
+const canonical = abs(pagePath(lang, page)), og = abs(`assets/${ogName}-${lang}.jpg`);
 const graph = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': abs('') + '#site', url: abs(''), name: 'Gõ Mõ Tích Đức', alternateName: 'Merit Tap', inLanguage: ['vi', 'en'] },
   ...(page === 'home' ? [] : [{ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: t.name, item: abs(pagePath(lang, 'home')) },
-    { '@type': 'ListItem', position: 2, name: t[page as 'support' | 'privacy'], item: canonical } ] }]),
+    { '@type': 'ListItem', position: 2, name: t[page as 'support' | 'privacy' | 'holidays'], item: canonical } ] }]),
   ...schema ] };
 ---
 <!doctype html>
@@ -59,6 +61,19 @@ const graph = { '@context': 'https://schema.org', '@graph': [
 <link rel="preload" as="font" type="font/woff2" href={phuduLa} crossorigin>
 <link rel="sitemap" href={url('sitemap-index.xml')}>
 <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+<script is:inline define:vars={{ table: seasonTable(lang), images: img('*') }}>
+// Dresses the page for the holiday whose sale is on (src/data/seasons.ts). ?le=tet previews one.
+(() => {
+  const now = new Date(), today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  const asked = new URLSearchParams(location.search).get('le');
+  const on = table.windows.filter(([key, from, to]) => asked ? key === asked : from <= today && today <= to)[0];
+  if (!on) return;
+  const season = table.seasons[on[0]], root = document.documentElement;
+  window.__season = season; root.dataset.season = on[0];
+  if (season.bar) root.style.setProperty('--bar', season.bar);
+  if (season.bg) root.style.setProperty('--bg-season', `url("${images.replace('*', season.bg)}")`);
+})();
+</script>
 <slot name="head" />
 </head>
 <body style={`--bg-paper:url("${img('bg_paper')}");--bg-mist:url("${img('bg_mist')}")`}>
@@ -69,10 +84,16 @@ const graph = { '@context': 'https://schema.org', '@graph': [
     <a class="lang" href={url(pagePath(other, page))} hreflang={other} lang={other}><span class="hide-s">{t.other}</span><span class="only-s" aria-label={t.other}>{t.otherShort}</span></a>
     <a class="btn pill gold" href={APP_STORE[lang]} target="_blank" rel="noopener">{t.get}</a>
   </nav>
-</div></header>
+</div>
+  <a class="season" data-season-strip href={url(pagePath(lang, 'holidays'))} hidden></a>
+  <script is:inline define:vars={{ text: t.season }}>
+  if (window.__season) { const strip = document.querySelector('[data-season-strip]'); strip.textContent = text.replace('{name}', window.__season.name); strip.href += '#' + document.documentElement.dataset.season; strip.hidden = false; }
+  </script>
+</header>
 <main id="top"><slot /></main>
 <footer class="foot"><div class="wrap">
   <nav>
+    <a href={url(pagePath(lang, 'holidays'))} aria-current={page === 'holidays' ? 'page' : undefined}>{t.holidays}</a>
     <a href={url(pagePath(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{t.privacy}</a>
     <a href={url(pagePath(lang, 'support'))} aria-current={page === 'support' ? 'page' : undefined}>{t.support}</a>
     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
