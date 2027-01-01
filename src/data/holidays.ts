@@ -3,7 +3,9 @@ import { lunar } from '../scripts/lunar';
 import type { Lang } from './site';
 
 /** Years in the table and the page title. Move on each December. */
-export const YEARS = [2027, 2028] as const;
+/** The year of the build and the next: a rebuild each January moves the whole page on. */
+const THIS_YEAR = new Date().getFullYear();
+export const YEARS = [THIS_YEAR, THIS_YEAR + 1] as const;
 export type Item = { slot: string; key: string; price: number; vi: string; en: string };
 export const SETS = raw.sets as Record<string, Item[]>;
 export const DISCOUNT = raw.discount;
@@ -53,7 +55,7 @@ const [Y, Z] = YEARS;
 export const PAGE = {
   vi: {
     title: `Lịch ngày lễ ${Y}: Tết, Giỗ Tổ, Trung thu là ngày nào?`,
-    description: `Tra ngày dương của Tết Nguyên đán, Giỗ Tổ Hùng Vương, Vu Lan, Trung thu ${Y} và ${Z}, kèm bộ mõ, tiếng gõ và trang phục theo từng lễ trong app Gõ Mõ Tích Đức.`,
+    description: `Tra ngày dương của Tết Nguyên đán, Giỗ Tổ Hùng Vương, Vu Lan, Trung thu ${Y} và ${Z}, kèm 12 bộ đồ lễ trong app Gõ Mõ Tích Đức: mõ, tiếng gõ, trang phục.`,
     h1: `Ngày lễ ${Y}`, lead: `Lễ âm lịch ${Y} và ${Z} rơi vào ngày dương nào, và tới lễ thì chùa bày gì ra gõ.`, art: 'Capybara mặc đồ Tết, cầm bao lì xì đỏ',
     next: 'Sắp tới: {name}, còn {n} ngày.', today: 'Hôm nay là {name}.',
     table: { title: 'Lễ nào, ngày nào', sub: 'Ngày âm tính theo lịch Việt Nam (GMT+7), cùng thuật toán với app. Tháng nhuận không tính lễ hai lần.', head: ['Ngày lễ', 'Âm lịch'], solar: 'Dương lịch' },
@@ -68,13 +70,13 @@ export const PAGE = {
       [`Trung thu ${Y} là ngày nào?`, `Rằm tháng 8 năm ${Y} là ${on('midAutumn', Y, 'vi')}. Vu Lan, rằm tháng 7, là ${on('vuLan', Y, 'vi')}.`, 'Rằm|x2'],
       ['Đồ lễ có tốn tiền không?', `Không. Đồ lễ mua bằng công đức gõ ra, như mọi món trong shop. Mua trọn bộ giảm ${DISCOUNT}%, món nào có rồi thì không tính lại.`, 'Miễn|phí'],
       ['Lỡ mùa thì sao?', 'Món chưa mua vẫn nằm trong shop, mờ đi và ghi ngày bán lại. Món đã mua thì là của bạn, dùng lúc nào cũng được.', 'Chờ|mùa'],
-      ['Ngày lễ lớn có đùa không?', 'Giỗ Tổ, 30/4 và 2/9 không đùa. Mấy ngày đó app giữ lời lẽ trang trọng.', 'Không|đùa'],
+      ['Ngày lễ lớn có đùa không?', 'Giỗ Tổ, 30/4 và 2/9 thì trang chủ cất mấy nhãn đùa, trang bộ đồ lễ nói năng đàng hoàng. Câu phán vẫn chỉ chọc chuyện công sở.', 'Đàng|hoàng'],
     ] as string[][] },
     end: { title: 'Gõ trước, lễ tới khỏi thiếu', text: 'Một bộ đồ lễ mất cả tuần gõ. Bắt đầu từ hôm nay là vừa.', art: 'Capybara vẫy tay chào' },
   },
   en: {
     title: `Vietnamese holidays ${Y}: dates for Tết, Hùng Kings, Mid-Autumn`,
-    description: `When Tết, Hùng Kings Day, Vu Lan and Mid-Autumn fall in ${Y} and ${Z}, with the holiday wooden fish, sounds and outfits in the Merit Tap app.`,
+    description: `When Tết, Hùng Kings Day, Vu Lan and Mid-Autumn fall in ${Y} and ${Z}, with the 12 holiday sets in the Merit Tap app: fish, sounds and outfits.`,
     h1: `Vietnamese holidays ${Y}`, lead: `Where the lunar holidays of ${Y} and ${Z} land on your calendar, and what the temple puts out for each.`, art: 'A capybara in Tết clothes holding a red envelope',
     next: 'Coming up: {name}, in {n} days.', today: 'Today is {name}.',
     table: { title: 'Which day is it?', sub: 'Lunar dates follow the Vietnamese calendar (GMT+7), with the same algorithm as the app. Leap months never repeat a holiday.', head: ['Holiday', 'Lunar date'], solar: 'Date' },
@@ -89,7 +91,7 @@ export const PAGE = {
       [`When is the Mid-Autumn Festival ${Y}?`, `The full moon of the 8th lunar month is ${on('midAutumn', Y, 'en')}. Vu Lan, the full moon of the 7th, is ${on('vuLan', Y, 'en')}.`, 'Full|moon'],
       ['Do holiday items cost money?', `No. They cost merit, like everything in the shop. A full set is ${DISCOUNT}% off, and anything you already own is not charged again.`, 'Free|as air'],
       ['What if I miss the season?', 'The item stays in the shop, faded, with the date it returns. Anything you bought is yours to use all year.', 'Wait|for it'],
-      ['Are there jokes on national days?', 'Not on Hùng Kings Day, Reunification Day or National Day. The app keeps those respectful.', 'No|jokes'],
+      ['Are there jokes on national days?', 'On Hùng Kings Day, Reunification Day and National Day the joke labels leave the home screen and the set page stays respectful. Oracles still tease office life, as on any day.', 'Mostly|quiet'],
     ] as string[][] },
     end: { title: 'Tap now, dress up later', text: 'A full set takes days of tapping. Today is a good day to start.', art: 'A capybara waving' },
   },

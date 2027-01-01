@@ -12,6 +12,6 @@ export default defineConfig({
     i18n: { defaultLocale: 'vi', locales: { vi: 'vi', en: 'en' } },
     // The holidays page has a different address in each language, so the plugin can't pair it by itself.
     serialize: (item) => /\/(ngay-le|en\/holidays)\/$/.test(item.url)
-      ? { ...item, links: [{ lang: 'vi', url: `${SITE}/ngay-le/` }, { lang: 'en', url: `${SITE}/en/holidays/` }] } : item,
+      ? { ...item, links: [['vi', 'ngay-le/'], ['en', 'en/holidays/']].map(([lang, path]) => ({ lang, url: item.url.replace(/(ngay-le|en\/holidays)\/$/, path) })) } : item,
   })],
 });

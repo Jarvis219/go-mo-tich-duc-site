@@ -13,11 +13,12 @@ const art = (name: string) => IMG.replace('*', name);
 
 /** Set by the layout while a holiday's sale is on: its mõ, costume and sound. */
 const season = (window as { __season?: { mo?: string; outfit?: string; sound?: string } }).__season;
-const START = season?.mo ? 'season' : 'wood';
+// Tết and December's mõ is also in this page's shop: then it starts owned and in use.
+const START = season?.mo ? SKINS.find((k) => `mo_${k.id}` === season.mo)?.id ?? 'season' : 'wood';
 
 type Skin = (typeof SKINS)[number];
 const nameOf = (s: Skin) => s[lang], lower = (s: Skin) => (lang === 'vi' ? s.vi.replace(/^Mõ/, 'mõ') : s.en.replace(/^(Wooden|Bamboo|Lucky|Jade|Solid|Diamond)/, (w) => w.toLowerCase()));
-const fresh = () => ({ taps: 0, earned: 0, karma: 0, spent: 0, skin: START, owned: new Set(['wood']), last: null as null | { id: string; price: number; prev: string } });
+const fresh = () => ({ taps: 0, earned: 0, karma: 0, spent: 0, skin: START, owned: new Set<string>(['wood', START]), last: null as null | { id: string; price: number; prev: string } });
 let s = fresh(), recent: number[] = [], mute = false, mood = 'idle', moodTimer = 0, walletTimer = 0;
 const FACES: Record<string, string> = { idle: season?.outfit ?? 'mascot_idle', dizzy: 'mascot_dizzy', happy: 'mascot_happy', shop: 'mascot_shop' };
 

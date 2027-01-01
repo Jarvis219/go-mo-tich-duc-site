@@ -9,8 +9,8 @@ const file = (p) => 'file://' + encodeURI(resolve(p)), img = (n) => file(`public
 const COPY = {
   vi: { h: 'Gõ một cái,<br><i>+</i>1 công đức', p: 'Nút xả stress 5 giây giữa hai cuộc họp.', b: 'Gõ Mõ Tích Đức', f: 'Miễn phí, không quảng cáo' },
   en: { h: 'Tap once,<br><i>+</i>1 merit', p: 'A five-second stress button between two meetings.', b: 'Merit Tap', f: 'Free, no ads' },
-  'holidays-vi': { h: 'Ngày lễ<br>2027', p: 'Tết, Giỗ Tổ, Trung thu rơi vào ngày nào, và mõ cho từng lễ.', b: 'Gõ Mõ Tích Đức', f: 'Xem lịch lễ', mo: 'mo_banhchung' },
-  'holidays-en': { h: 'Vietnamese<br>holidays 2027', size: 76, p: 'When Tết, Hùng Kings Day and Mid-Autumn fall, and a fish for each.', b: 'Merit Tap', f: 'See the dates', mo: 'mo_banhchung' },
+  'holidays-vi': { h: 'Lịch<br>ngày lễ', p: 'Tết, Giỗ Tổ, Trung thu rơi vào ngày nào, và 12 bộ đồ lễ.', b: 'Gõ Mõ Tích Đức', f: 'Xem lịch lễ', mo: 'mo_banhchung' },
+  'holidays-en': { h: 'Vietnamese<br>holidays', size: 76, p: 'When Tết and Mid-Autumn fall, and 12 holiday sets.', b: 'Merit Tap', f: 'See the dates', mo: 'mo_banhchung' },
 };
 const faces = [['Phudu', 'phudu', 900], ['Phudu', 'phudu', 800], ['BV', 'be-vietnam-pro', 500], ['BV', 'be-vietnam-pro', 800]].flatMap(([f, pkg, w]) => [['latin', 'U+0000-00FF,U+2212'], ['vietnamese', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB']]
   .map(([s, r]) => `@font-face{font-family:${f};font-weight:${w};unicode-range:${r};src:url("${file(`node_modules/@fontsource/${pkg}/files/${pkg}-${s}-${w}-normal.woff2`)}")}`)).join('');

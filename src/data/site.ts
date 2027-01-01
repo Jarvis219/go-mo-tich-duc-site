@@ -18,12 +18,12 @@ export const pagePath = (lang: Lang, page: PageKey) => (lang === 'en' ? 'en/' : 
 export const UI = {
   vi: {
     name: 'Gõ Mõ Tích Đức', other: 'English', otherShort: 'EN', get: 'Tải app', store: 'Tải trên App Store',
-    privacy: 'Quyền riêng tư', support: 'Hỗ trợ', holidays: 'Ngày lễ', season: 'Đang mùa {name}. Xem bộ đồ lễ', copy: 'Chép địa chỉ', copied: 'Đã chép', copyFail: 'Chưa chép được, chọn tay nhé',
+    privacy: 'Quyền riêng tư', support: 'Hỗ trợ', holidays: 'Ngày lễ', season: 'Dịp {name}: xem đồ lễ trong app', copy: 'Chép địa chỉ', copied: 'Đã chép', copyFail: 'Chưa chép được, chọn tay nhé',
     rights: '© 2026–2027 Jarvis 219 Studio. Ảnh minh hoạ và nội dung thuộc về Gõ Mõ Tích Đức.',
   },
   en: {
     name: 'Merit Tap', other: 'Tiếng Việt', otherShort: 'VI', get: 'Get the app', store: 'Get it on the App Store',
-    privacy: 'Privacy', support: 'Support', holidays: 'Holidays', season: '{name} season is on. See the set', copy: 'Copy address', copied: 'Copied', copyFail: 'Select it by hand',
+    privacy: 'Privacy', support: 'Support', holidays: 'Holidays', season: '{name}: see what the app is wearing', copy: 'Copy address', copied: 'Copied', copyFail: 'Select it by hand',
     rights: '© 2026–2027 Jarvis 219 Studio. Artwork and copy belong to Merit Tap / Gõ Mõ Tích Đức.',
   },
 } as const;
